@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>Campaign Rejection Notification</title>
+
+<style>
+@media only screen and (max-width: 600px) {
+  .email-container {
+    width: 100% !important;
+  }
+  .inner-padding {
+    padding: 20px !important;
+  }
+}
+</style>
+
+</head>
+
+<body style="margin:0; padding:0; background:#f1f1f1; font-family:Arial, Helvetica, sans-serif;">
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f1f1">
+  <tr>
+    <td align="center" style="padding:25px 10px;">
+
+      <!-- Main Container -->
+      <table class="email-container" width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff"
+        style="border-radius:8px; border-collapse:collapse; overflow:hidden;">
+        <!-- Logo -->
+        <tr>
+          <td align="center" style="padding:22px 30px 16px 30px;">
+            
+            <!-- Logo -->
+            <img src="cid:logo" alt="Keysight Logo" width="120" style="max-height:48px; display:block; margin:auto;">
+        
+            <!-- Spaced Border Line -->
+            <div style="padding:0 30px; margin-top:12px;">
+              <div style="border-bottom:3px solid #E90F0F; width:100%; line-height:0; font-size:0;">&nbsp;</div>
+            </div>
+        
+          </td>
+        </tr>
+        
+
+        <!-- Title -->
+        <tr>
+          <td align="center" style="padding:22px 30px 10px 30px; font-size:20px; font-weight:bold; color:#000;">
+            Campaign Rejection Notification
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td class="inner-padding" style="padding:8px 30px; font-size:15px; color:#444; line-height:22px;">
+            Hello <strong style="color:#000;"><%= data.userName %></strong>,
+          </td>
+        </tr>
+
+        <!-- Message -->
+        <tr>
+          <td style="padding:0 30px 12px 30px; font-size:15px; color:#444; line-height:22px;">
+            Your campaign <strong><%= data.campaignName %></strong> has not been approved at this time.
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 30px 18px 30px; font-size:15px; color:#444; line-height:22px;">
+            Please review the details below:
+          </td>
+        </tr>
+
+        <!-- Data Table -->
+        <tr>
+          <td style="padding:0 28px 20px 28px;">
+        
+            <!-- Outlook Safe Table Wrapper -->
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" 
+              style="border:1px solid #dddddd; border-collapse:collapse; border-radius:6px; overflow:hidden;">
+              <tr>
+                <td style="padding:0;">
+        
+                  <!-- Insert dynamic table with forced inline styles -->
+                  <%- data.tableHtml
+                    .replace('<table', '<table border="0" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; border:1px solid #dddddd;"')
+                    .replace(/<th/g, '<th style="background:#f5f5f5; border:1px solid #dddddd; text-align:left; font-size:14px; padding:8px; font-weight:bold;"')
+                    .replace(/<td/g, '<td style="border:1px solid #dddddd; font-size:14px; padding:8px; line-height:18px; vertical-align:top;"')
+                  %>
+        
+                </td>
+              </tr>
+            </table>
+        
+          </td>
+        </tr>
+        
+
+        <!-- Reviewer Notes -->
+        <tr>
+          <td style="padding:0 30px 24px 30px;">
+            <div style="background:#fafafa; border-left:4px solid #E90F0F; padding:14px; font-size:14px; color:#333; line-height:20px;">
+              <strong>Decision: </strong><%= data.managerResponse %>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Call To Action Button -->
+        <tr>
+          <td align="center" style="padding:10px 30px 34px 30px;">
+
+            <!-- Outlook Button -->
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+              href="<%= data.reviewLinkForUser %>"
+              style="height:45px; v-text-anchor:middle; width:220px;"
+              arcsize="10%" fillcolor="#E90F0F" strokecolor="#E90F0F">
+              <center style="color:#ffffff; font-size:15px; font-weight:bold; font-family:Arial;">
+                Review Campaign
+              </center>
+            </v:roundrect>
+            <![endif]-->
+
+            <!-- Others -->
+            <!--[if !mso]><!-- -->
+            <a href="<%= data.reviewLinkForUser %>"
+              style="background:#E90F0F; color:#ffffff; font-size:15px; font-weight:bold; text-decoration:none;
+              padding:12px 32px; border-radius:6px; display:inline-block;">
+              Review Campaign
+            </a>
+            <!--<![endif]-->
+
+          </td>
+        </tr>
+
+        <!-- Closing -->
+        <tr>
+          <td style="padding:0 30px 8px 30px; font-size:15px; color:#444; line-height:22px;">
+            Thank you,<br><strong>KGM Applications Technology Team</strong>
+          </td>
+        </tr>
+
+        <!-- Contact -->
+        <tr>
+          <td style="padding:0 30px 30px 30px; font-size:14px; color:#444; line-height:20px;">
+            If you have any questions or need further assistance, please don’t hesitate to
+            <a href="mailto:pdl-ma-star-team@keysight.com" style="color:#E90F0F; text-decoration:none;">
+              contact us
+            </a>.
+          </td>
+        </tr>
+
+      </table>
+
+      <!-- Footer -->
+      <p style="font-size:12px; color:#999; margin-top:14px;">
+        ©2024 KGM Campaign Wizard Tool. All rights reserved.
+      </p>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Campaign Draft Notification</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f1f1; font-family:Arial, sans-serif;">
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f1f1">
+  <tr>
+    <td align="center" style="padding:30px 0;">
+
+      <!-- Main Container -->
+      <table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="border-radius:8px; border-collapse:collapse;">
+
+        <!-- Logo + Red underline -->
+        <tr>
+          <td align="center" style="padding:24px 0 0 0;">
+            <table width="560" border="0" cellspacing="0" cellpadding="0" style="border-bottom:2px solid #FF0000;">
+              <tr>
+                <td align="center" style="padding:0 0 16px 0;">
+                  <img src="cid:logo" width="120" alt="Keysight Logo" style="display:block;">
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Title -->
+        <tr>
+          <td align="center" style="padding:28px 28px 10px 28px; font-size:20px; font-weight:bold; color:#000;">
+            Campaign in Draft
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td style="padding:10px 28px 10px 28px; font-size:14px; color:#333333; line-height:20px;">
+            Hello <strong><%= name %></strong>,
+          </td>
+        </tr>
+
+        <!-- Body Text -->
+        <tr>
+          <td style="padding:0 28px 18px 28px; font-size:14px; color:#333333; line-height:20px;">
+            Your campaign <strong><%= campaignName %></strong> has been saved in draft. Please review and submit your campaign for the approval process.
+          </td>
+        </tr>
+
+        <!-- CTA Button -->
+        <tr>
+          <td align="center" style="padding:6px 0 26px 0;">
+
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="<%= reviewLink %>"
+            style="height:40px; v-text-anchor:middle; width:220px;" arcsize="8%" fillcolor="#E90F0F" stroke="false">
+              <center style="color:#ffffff; font-size:14px; font-weight:bold; font-family:Arial;">Review Campaign</center>
+            </v:roundrect>
+            <![endif]-->
+
+            <!--[if !mso]><!-->
+            <a href="<%= reviewLink %>" 
+              style="background:#E90F0F; color:#ffffff; text-decoration:none; font-weight:bold;
+              padding:12px 26px; border-radius:5px; display:inline-block; font-size:14px;">
+              Review Campaign
+            </a>
+            <!--<![endif]-->
+
+          </td>
+        </tr>
+
+        <!-- Additional Text -->
+        <tr>
+          <td style="padding:0 28px 18px 28px; font-size:14px; color:#333333; line-height:20px;">
+            If you do not wish to proceed with the campaign approval process, you may safely ignore this notification.
+          </td>
+        </tr>
+
+        <!-- Signature -->
+        <tr>
+          <td style="padding:0 28px 18px 28px; font-size:14px; color:#333333; line-height:20px;">
+            Thank you,<br>
+            <strong>KGM Applications Technology Team</strong>
+          </td>
+        </tr>
+
+        <!-- Contact -->
+        <tr>
+          <td style="padding:0 28px 26px 28px; font-size:14px; color:#333333; line-height:20px;">
+            If you have any questions or need further assistance, please 
+            <a href="mailto:pdl-ma-star-team@keysight.com" style="color:#FF0000; text-decoration:none;">contact us</a>.
+          </td>
+        </tr>
+
+      </table>
+
+      <!-- Footer -->
+      <p style="font-size:12px; color:#999999; margin-top:14px; line-height:18px;">
+        ©2024 KGM Campaign Wizard Tool. All rights reserved.
+      </p>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Welcome to KGM Campaign Wizard Tool</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f9f9f9; font-family:Arial, sans-serif;">
+
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f9f9f9">
+    <tr>
+      <td align="center" style="padding:30px 0;">
+
+        <!-- Main container -->
+        <table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" 
+               style="border-radius:8px; border-collapse:collapse;">
+
+          <!-- Logo -->
+          <tr>
+            <td align="center" style="padding:24px 0 0 0;">
+              <table width="560" border="0" cellspacing="0" cellpadding="0" style="border-bottom:2px solid #FF0000;">
+                <tr>
+                  <td align="center" style="padding:0 0 16px 0;">
+                    <img src="cid:logo" width="120" alt="Company Logo" style="display:block;">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Greeting / Message -->
+          <tr>
+            <td style="padding:24px 28px 16px 28px; font-size:14px; color:#333333; line-height:20px;">
+              Hi <strong><%= name %></strong>,<br><br>
+              Welcome aboard! You have successfully registered with the email address 
+              <strong><%= email %></strong>.<br><br>
+              To get started, please create your password by clicking the button below:
+            </td>
+          </tr>
+
+          <!-- CTA Button (Outlook Safe) -->
+          <tr>
+            <td align="center" style="padding:12px 0 20px 0;">
+
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="<%= inviteLink %>"
+                style="height:38px; v-text-anchor:middle; width:200px;" arcsize="8%" stroke="false" fillcolor="#FF0000">
+                <center style="color:#ffffff; font-size:14px; font-weight:bold; font-family:Arial;">Create Password</center>
+              </v:roundrect>
+              <![endif]-->
+
+              <!--[if !mso]><!-->
+              <a href="<%= inviteLink %>"
+                 style="background:#FF0000; color:#ffffff; text-decoration:none; font-weight:bold; 
+                        padding:10px 24px; border-radius:4px; display:inline-block; font-size:14px;">
+                Create Password
+              </a>
+              <!--<![endif]-->
+            </td>
+          </tr>
+
+          <!-- Expiry Note -->
+          <tr>
+            <td align="center" style="color:red; font-size:13px; font-weight:500; padding-bottom:20px;">
+              Note: This link is valid until <%= expiresAtFormatted %>.
+            </td>
+          </tr>
+
+          <!-- Disclaimer -->
+          <tr>
+            <td style="padding:0 28px 14px 28px; font-size:14px; color:#333333; line-height:20px;">
+              If you did not sign up for this account, please disregard this email.
+            </td>
+          </tr>
+
+          <!-- Contact Line -->
+          <tr>
+            <td style="padding:0 28px 20px 28px; font-size:14px; color:#333333; line-height:20px;">
+              If you have any questions or need further assistance, please don’t hesitate to 
+              <a href="mailto:pdl-ma-star-team@keysight.com?subject=Support Request" style="color:#FF0000; text-decoration:none;">
+                contact us
+              </a>.
+            </td>
+          </tr>
+
+          <!-- Signature -->
+          <tr>
+            <td style="padding:0 28px 26px 28px; font-size:14px; color:#333333; line-height:20px;">
+              Thanks,<br>
+              <strong>KGM Applications Technology Team</strong>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Footer -->
+        <p style="font-size:12px; color:#999999; margin-top:10px; line-height:16px;">
+          ©2024 KGM Campaign Wizard Tool. All rights reserved.
+        </p>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+/Users/aashish/Desktop/CampaignTool/android/app/.cxx/Debug/i6g222r3/x86/CMakeFiles/edit_cache.dir
+/Users/aashish/Desktop/CampaignTool/android/app/.cxx/Debug/i6g222r3/x86/CMakeFiles/rebuild_cache.dir

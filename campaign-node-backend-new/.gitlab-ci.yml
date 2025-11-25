@@ -1,0 +1,29 @@
+stages:
+  - staging
+
+deploy:stage:
+  stage: staging
+  when: manual
+  tags:
+    - gcp
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+    - when: never
+  script:
+    - echo "Deployment of campaign-backend on the staging server."
+    - Path=$(pwd)
+    - cd /home/$Default_Username/script && ./env_script.sh staging campaign-node-backend-staging $VAULT_TOKEN && cd $Path
+    - mv /home/$Default_Username/script/.env $Path
+    - |
+      sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh $Default_Username@$KEYSIGHT_STAGING_HOST "
+        if [[ -d /home/$Default_Username/backend/$CI_PROJECT_NAME ]]; then
+          cd /home/$Default_Username/backend/$CI_PROJECT_NAME &&
+          docker-compose -f docker-compose-staging.yml down &&
+          cd .. && rm -rf $CI_PROJECT_NAME
+        fi "
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh $Default_Username@$KEYSIGHT_STAGING_HOST " mkdir -p /home/$Default_Username/backend && cd /home/$Default_Username/backend && git clone -b main https://user:'$GITLAB_ACCESS_TOKEN'@gitlab.thewitslab.com/wil-workspace/WIL-ELOQUA/campaign-node-backend.git "
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD scp -r * .env $Default_Username@$KEYSIGHT_STAGING_HOST:/home/$Default_Username/backend/$CI_PROJECT_NAME
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh -tt $Default_Username@$KEYSIGHT_STAGING_HOST  "
+        cd /home/$Default_Username/backend/$CI_PROJECT_NAME && docker-compose -f docker-compose-staging.yml up -d --build "
+    - echo Hosted URL:- " https://staging.kgm.campaignwizard.keysight.com/swagger"

@@ -1,0 +1,99 @@
+stages:
+  - test
+  - deploy:dev
+  - deploy:staging
+
+test:sonarqube:
+  stage: test
+  tags:
+    - gcp
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      allow_failure: true
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
+    - when: on_success
+  script:
+     - echo 'Starting SonarQube Scan...'
+     - $DEPENDENCY_INSTALL
+     - |
+       if [ "$CI_COMMIT_REF_NAME" = "develop" ]; then
+         sonar-scanner \
+            -Dsonar.projectKey="${CI_PROJECT_NAME}-dev" \
+            -Dsonar.projectName="${CI_PROJECT_NAME}-dev" \
+            -Dsonar.sources=lib \
+            -Dsonar.projectVersion="${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}" \
+            -Dsonar.host.url="${SONAR_URL}" \
+            -Dsonar.login="${SONAR_TOKEN}" \
+            -Dsonar.qualitygate.wait=true
+         echo "Report URL - ${SONAR_URL}dashboard?id=${CI_PROJECT_NAME}-dev"
+       elif [ "$CI_COMMIT_REF_NAME" = "main" ]; then
+          sonar-scanner \
+             -Dsonar.projectKey="${CI_PROJECT_NAME}" \
+             -Dsonar.sources=lib \
+             -Dsonar.projectVersion="${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}" \
+             -Dsonar.host.url="${SONAR_URL}" \
+             -Dsonar.login="${SONAR_TOKEN}" \
+             -Dsonar.qualitygate.wait=true
+          echo "Report URL - ${SONAR_URL}dashboard?id=${CI_PROJECT_NAME}"
+       else
+          echo "Skipping SonarQube scan: Not on main or develop branch."
+       fi
+
+deploy:dev2:
+  stage: deploy:dev
+  tags:
+    - gcp
+  needs:
+    - job: test:sonarqube
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_success
+    - when: never
+  script:
+    - echo "Deployment of EventBooth Backend on dev server."
+    - Path=$(pwd)
+    - cd /home/ubuntu/script && ./env_script.sh dev campaign-flutter-frontend-dev $VAULT_TOKEN
+    - mv /home/ubuntu/script/.env $Path && cd $Path
+
+    - |
+      ssh -tt $DEV_SERVER_USER@$DEV_HOST "
+        if [[ -d /home/$DEV_SERVER_USER/frontend ]]; then
+          cd /home/$DEV_SERVER_USER/frontend/campaign-flutter-frontend
+          docker-compose -f docker-compose-dev.yml down
+          cd /home/$DEV_SERVER_USER/frontend && rm -rf campaign-flutter-frontend
+        fi "
+
+    - ssh -tt $DEV_SERVER_USER@$DEV_HOST " cd frontend && git clone -b develop https://user:'$GITLAB_ACCESS_TOKEN'@gitlab.thewitslab.com/wil-workspace/wil-eloqua/campaign-flutter-frontend.git "
+    - scp .env $DEV_SERVER_USER@$DEV_HOST:/home/$DEV_SERVER_USER/frontend/campaign-flutter-frontend/
+    - ssh -tt $DEV_SERVER_USER@$DEV_HOST "
+      cd /home/$DEV_SERVER_USER/frontend/campaign-flutter-frontend && docker-compose -f docker-compose-dev.yml up -d --build "
+    - echo "Deployment complete on dev enviroment"
+    - echo Hosted URL:- "https://campaign-frontend-dev.thewitslab.com/"
+
+deploy:stage:
+  stage: deploy:staging
+  tags:
+    - gcp
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
+    - when: never
+  script:
+    - echo "Deployment of campaign-flutter-frontend on staging server."
+    - Path=$(pwd)
+    - cd /home/ubuntu/script && ./env_script.sh staging campaign-flutter-frontend-staging $VAULT_TOKEN
+    - mv /home/ubuntu/script/.env $Path && cd $Path
+    - |
+     sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh ubuntu@$KEYSIGHT_STAGING_HOST "
+      if [[ -d /home/ubuntu/frontend/$CI_PROJECT_NAME ]]; then
+        cd /home/ubuntu/frontend/$CI_PROJECT_NAME &&
+        docker-compose -f docker-compose-staging.yml down &&
+        cd .. && rm -rf $CI_PROJECT_NAME
+      fi "
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh ubuntu@$KEYSIGHT_STAGING_HOST " mkdir -p /home/ubuntu/frontend && cd /home/ubuntu/frontend && git clone -b main https://user:'$GITLAB_ACCESS_TOKEN'@gitlab.thewitslab.com/wil-workspace/wil-eloqua/campaign-flutter-frontend.git "
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD scp .env ubuntu@$KEYSIGHT_STAGING_HOST:/home/ubuntu/frontend/$CI_PROJECT_NAME
+    - sshpass -p $KEYSIGHT_CLIENT_STAGING_PASSWORD ssh -tt ubuntu@$KEYSIGHT_STAGING_HOST  "
+        cd /home/ubuntu/frontend/$CI_PROJECT_NAME && docker-compose -f docker-compose-staging.yml up -d --build "
+    - echo Hosted URL:- "https://staging.kgm.campaignwizard.keysight.com"

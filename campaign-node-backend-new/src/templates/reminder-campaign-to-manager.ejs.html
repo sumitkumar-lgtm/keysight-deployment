@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Reminder: Review Pending Campaigns</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f1f1; font-family:Arial, Helvetica, sans-serif;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f1f1">
+    <tr>
+      <td align="center" style="padding:20px 10px;">
+
+        <!-- Main Container -->
+        <table width="700" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="border-radius:8px; border-collapse:collapse;">
+          
+          <!-- Logo Section -->
+          <tr>
+            <td align="center" style="padding:20px 30px 12px 30px; border-bottom:3px solid #FF0000;">
+              <img src="cid:logo" width="120" alt="Company Logo" style="max-height:50px; display:block;">
+            </td>
+          </tr>
+
+          <!-- Title -->
+          <tr>
+            <td align="center" style="padding:25px 30px 10px 30px;">
+              <h2 style="margin:0; font-size:22px; color:#000;">Reminder: Review Pending Campaigns</h2>
+            </td>
+          </tr>
+
+          <!-- Greeting -->
+          <tr>
+            <td style="padding:0 30px 10px 30px; font-size:16px; color:#444;">
+              Hello <strong style="color:#000;"><%= reviewerName %></strong>,
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:16px; color:#444;">
+              The following campaign(s) are still awaiting your review or action:
+            </td>
+          </tr>
+
+          <!-- Campaign Table -->
+          <tr>
+            <td style="padding:0 30px 20px 30px;">
+              <table width="100%" border="0" cellspacing="0" cellpadding="6" style="border-collapse:collapse; font-size:14px;">
+                <tr style="background-color:#f5f5f5;">
+                  <th align="left" style="border:1px solid #ddd; padding:8px;">S.No</th>
+                  <th align="left" style="border:1px solid #ddd; padding:8px;">Campaign Name</th>
+                  <th align="left" style="border:1px solid #ddd; padding:8px;">Status</th>
+                </tr>
+                <% campaigns.forEach(function(c,index) { %>
+                <tr>
+                  <td style="border:1px solid #ddd; padding:8px;"><%= index + 1 %></td>
+                  <td style="border:1px solid #ddd; padding:8px;"><%= c.campaignName %></td>
+                  <td style="border:1px solid #ddd; padding:8px;"><%= c.status %></td>
+                </tr>
+                <% }); %>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Button -->
+          <tr>
+            <td align="center" style="padding:10px 30px 30px 30px;">
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="<%= reviewLink %>" 
+                style="height:44px; v-text-anchor:middle; width:220px;" arcsize="10%" 
+                fillcolor="#e90f0f" stroke="f" strokecolor="#e90f0f">
+                <center style="color:#ffffff; font-size:15px; font-weight:bold; font-family:Arial;">Review Campaigns</center>
+              </v:roundrect>
+              <![endif]-->
+              <![if !mso]>
+              <a href="<%= reviewLink %>"
+                style="background:#e90f0f; color:#fff; font-size:15px; text-decoration:none; font-weight:bold;
+                       padding:12px 28px; border-radius:6px; display:inline-block;">
+                Review Campaigns
+              </a>
+              <![endif]>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:15px; color:#444; line-height:1.6;">
+              If you are not the correct reviewer for these requests, please reply to this email.
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:13px; color:#666;">
+              Note: Reminder emails for pending reviews are sent once per week, up to three times.
+            </td>
+          </tr>
+
+          <!-- Signature -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:15px; color:#000;">
+              Thank you,<br><strong>KGM Applications Technology Team</strong>
+            </td>
+          </tr>
+
+          <!-- Contact -->
+          <tr>
+            <td style="padding:0 30px 30px 30px; font-size:14px; color:#444;">
+              If you have any questions or need help, <a href="mailto:pdl-ma-star-team@keysight.com" style="color:#e90f0f; text-decoration:none;">contact us</a>.
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:20px 30px; background:#fafafa; font-size:12px; color:#666;">
+              ©2024 KGM Campaign Wizard Tool. All rights reserved.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

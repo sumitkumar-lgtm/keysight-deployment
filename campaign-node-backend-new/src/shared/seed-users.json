@@ -1,0 +1,37 @@
+[
+  {
+    "firstName": "Manish",
+    "lastName": "Sahni",
+    "email": "manish.sahni+100@thewitslab.com",
+    "role": "admin",
+    "isAccepted": true,
+    "refreshToken": null,
+    "tokenExpiry": null,
+    "ssoEnabled": true,
+    "isPolicyAccepted": true,
+    "isExportEnabled": true,
+    "lastloginTime": null,
+    "isDeleted": false,
+    "muteNotification": true
+  },
+  {
+    "firstName": "Pooja",
+    "lastName": "Khatiyan",
+    "email": "pooja.khatiyan+100@thewitslab.com",
+    "role": "admin",
+    "isAccepted": true,
+    "refreshToken": null,
+    "tokenExpiry": null,
+    "ssoEnabled": true,
+    "isPolicyAccepted": true,
+    "isExportEnabled": true,
+    "lastloginTime": null,
+    "isDeleted": false,
+    "muteNotification": true
+  },
+    {
+    "email": "prateek.malik+admin@keysight.com",
+    "role": "admin",
+    "muteNotification": true
+  }
+]

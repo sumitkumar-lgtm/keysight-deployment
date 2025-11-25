@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Data Sync Completed - KGM Campaign Wizard Tool</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f9f9f9; font-family:Arial, sans-serif;">
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f9f9f9">
+  <tr>
+    <td align="center" style="padding:30px 0;">
+
+      <!-- Main Container -->
+      <table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" 
+        style="border-radius:10px; border:1px solid #e6e6e6; overflow:hidden;">
+
+        <!-- Logo + Red underline -->
+        <tr>
+          <td align="center" style="padding:24px 0 0 0;">
+            <table width="560" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td align="center" style="padding-bottom:16px;">
+                  <img src="cid:logo" width="120" alt="Keysight Logo" style="display:block;" >
+                </td>
+              </tr>
+              <tr>
+                <td style="border-bottom:2px solid #FF0000;"></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Title -->
+        <tr>
+          <td align="center" style="padding:26px 28px 6px 28px; font-size:20px; font-weight:bold; color:#1a1a1a;">
+            Data Sync Completed
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td style="padding:8px 28px 10px 28px; font-size:15px; color:#333333; line-height:22px;">
+            Hi <strong><%= name %></strong>,
+          </td>
+        </tr>
+
+        <!-- Body Text -->
+        <tr>
+          <td style="padding:0 28px 20px 28px; font-size:15px; color:#333; line-height:22px;">
+            The data sync with Eloqua has been successfully completed on 
+            <strong><%= syncTime %></strong> (<strong><%= timezone %></strong>).
+          </td>
+        </tr>
+
+        <!-- CTA Button (Bulletproof for Outlook) -->
+        <tr>
+          <td align="center" style="padding:8px 0 28px 0;">
+
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" 
+              href="<%= dashboardLink %>"
+              style="height:42px; v-text-anchor:middle; width:240px;" 
+              arcsize="10%" stroke="false" fillcolor="#FF0000">
+              <center style="color:#ffffff; font-size:15px; font-weight:bold; font-family:Arial;">
+                Go to Dashboard
+              </center>
+            </v:roundrect>
+            <![endif]-->
+
+            <!--[if !mso]><!-- -->
+            <a href="<%= dashboardLink %>"
+              style="background:#FF0000; color:#ffffff; font-size:15px; font-weight:bold;
+              text-decoration:none; padding:12px 30px; border-radius:6px; display:inline-block;">
+              Go to Dashboard
+            </a>
+            <!--<![endif]-->
+
+          </td>
+        </tr>
+
+        <!-- Signature -->
+        <tr>
+          <td style="padding:0 28px 10px 28px; font-size:15px; color:#333333; line-height:22px;">
+            Thanks,<br>
+            <strong>KGM Applications Technology Team</strong>
+          </td>
+        </tr>
+
+        <!-- Contact Note -->
+        <tr>
+          <td style="padding:0 28px 32px 28px; font-size:14px; color:#333333; line-height:20px;">
+            If you have any questions or need further assistance, please 
+            <a href="mailto:pdl-ma-star-team@keysight.com?subject=Support%20Request" 
+              style="color:#FF0000; text-decoration:none;">contact us</a>.
+          </td>
+        </tr>
+
+      </table>
+
+      <!-- Bottom Footer -->
+      <p style="font-size:12px; color:#999999; margin-top:14px; line-height:18px;">
+        ©2024 KGM Campaign Wizard Tool. All rights reserved.
+      </p>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

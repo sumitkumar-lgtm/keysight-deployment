@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Campaign Approval Recorded</title>
+
+  <!-- FORCE ARIAL IN OUTLOOK -->
+  <!--[if mso]>
+  <style>
+    body, table, td { font-family: Arial, sans-serif !important; }
+  </style>
+  <![endif]-->
+</head>
+
+<body style="margin:0; padding:0; background:#f1f1f1; font-family:Arial, sans-serif;">
+
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f1f1" style="padding: 20px 0;">
+    <tr>
+      <td align="center">
+
+        <!-- FIXED WIDTH WRAPPER -->
+        <table border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff"
+          style="width:600px; max-width:600px; border:1px solid #dcdcdc; border-collapse:collapse;">
+
+          <!-- LOGO (CENTERED) -->
+          <tr>
+            <td align="center" style="padding:10px 24px;">
+              <img src="cid:logo" alt="Company Logo" width="120" style="height:38px; display:block; margin:auto;">
+            </td>
+          </tr>
+          <tr>
+            <td align="center">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding:0 24px;">
+                    <div style="border-bottom:3px solid #E90F0F; width:100%;"></div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- TITLE -->
+          <tr>
+            <td align="center" style="padding:24px 24px 10px;">
+              <h2 style="margin:0; font-size:20px; font-weight:600; color:#000;">Campaign Approval Recorded</h2>
+            </td>
+          </tr>
+
+          <!-- TEXT BLOCKS -->
+          <tr>
+            <td style="padding:0 24px 10px; font-size:15px; color:#333; line-height:1.5;">
+              Hi <strong>
+                <%= data.managerName %>
+              </strong>,
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 24px 14px; font-size:15px; color:#333; line-height:1.5;">
+              Your approval for <strong>
+                <%= data.campaignName %>
+              </strong> (submitted by <strong>
+                <%= data.userName %>
+              </strong>) has been recorded.
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 24px 18px; font-size:15px; color:#333; line-height:1.5;">
+              Please refer to the attached spreadsheet for details of the campaign.
+            </td>
+          </tr>
+
+          <!-- TABLE (Outlook Safe) - SIMPLIFIED STRUCTURE -->
+          <tr>
+            <td style="padding:0 24px 22px 24px;">
+              <%- data.tableHtml
+                .replace('<table', '<table width="100%" border="1" cellspacing="0" cellpadding="6" style="border:1px solid #ddd; border-collapse:collapse; width:100%;"'
+                )
+                .replace(/<th/g, '<th style="background:#f5f5f5; border:1px solid #ddd; text-align:left; font-size:14px; padding:8px; font-weight:bold;"'
+                )
+                .replace(/<td/g, '<td style="border:1px solid #ddd; font-size:14px; padding:8px; line-height:18px; vertical-align:top;"'
+                ) %>
+            </td>
+          </tr>
+
+          <!-- SUMMARY -->
+          <tr>
+            <td style="padding:18px 24px; font-size:15px; color:#333; line-height:1.6;">
+              <strong>Summary</strong><br>
+              Decision: Approved<br>
+              Date/Time: <%= data.currentDate %>
+            </td>
+          </tr>
+
+          <!-- CTA BUTTON -->
+          <tr>
+            <td align="center" style="padding:20px 24px 22px;">
+
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="<%= data.reviewLinkForManager %>"
+                style="height:40px; v-text-anchor:middle; width:200px;"
+                arcsize="10%" fillcolor="#E90F0F" stroke="false">
+                <w:anchorlock/>
+                <center style="color:#ffffff; font-size:15px; font-weight:bold;">
+                  Review Campaign
+                </center>
+              </v:roundrect>
+              <![endif]-->
+
+              <!--[if !mso]><!-- -->
+              <a href="<%= data.reviewLinkForManager %>"
+                style="background:#E90F0F; color:#ffffff; font-size:15px; font-weight:bold; padding:12px 26px; text-decoration:none; border-radius:6px; display:inline-block;">
+                Review Campaign
+              </a>
+              <!--<![endif]-->
+
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="padding:0 24px 22px; font-size:14px; color:#555;">
+              Thank you,<br>
+              <strong>KGM Applications Technology Team</strong><br><br>
+              If you have any questions or need further assistance, please don't hesitate to
+              <a href="mailto:pdl-ma-star-team@keysight.com" style="color:#E90F0F;">contact us</a>.
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center"
+              style="background:#fafafa; padding:14px; font-size:12px; color:#777; border-top:1px solid #ddd;">
+              © 2024 KGM Campaign Wizard Tool. All rights reserved.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

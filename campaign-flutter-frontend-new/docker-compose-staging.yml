@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  flutter-web:
+    build:
+      context: .
+      dockerfile: Dockerfile-staging
+    image: campaign-flutter-frontend
+    container_name: campaign-frontend-staging
+    ports:
+      - "8099:80"
+    networks:
+      - campaign-flutter-frontend-staging
+
+networks:
+  campaign-flutter-frontend-staging:
+    name: campaign-flutter-frontend-staging
+    external: true

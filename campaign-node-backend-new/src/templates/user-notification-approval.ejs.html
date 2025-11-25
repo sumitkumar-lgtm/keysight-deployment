@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Campaign Acceptance Notification</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f1f1; font-family: Arial, Helvetica, sans-serif;">
+
+    <!-- Main Wrapper Table -->
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f1f1f1" align="center">
+        <tr>
+            <td align="center" style="padding:20px 0;">
+
+                <!-- Content Box -->
+                <table width="700" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff"
+                    style="border-radius:8px;">
+                    <!-- LOGO SECTION WITH SPACED RED BORDER -->
+                    <tr>
+                        <td align="center" style="padding:22px 30px 16px 30px;">
+                          
+                          <!-- Logo -->
+                          <img src="cid:logo" alt="Keysight Logo" width="120" style="max-height:48px; display:block; margin:auto;">
+                      
+                          <!-- Spaced Border Line -->
+                          <div style="padding:0 30px; margin-top:12px;">
+                            <div style="border-bottom:3px solid #E90F0F; width:100%; line-height:0; font-size:0;">&nbsp;</div>
+                          </div>
+                      
+                        </td>
+                      </tr>
+
+                    <!-- Inner Content -->
+                    <tr>
+                        <td style="padding:30px;">
+
+                            <h2 style="margin:0 0 20px 0; font-size:22px; text-align:center; color:#000;">
+                                Campaign Acceptance Notification
+                            </h2>
+
+                            <p style="font-size:15px; color:#444444; margin:0 0 18px 0;">
+                                Hello <strong>
+                                    <%= data.userName %>
+                                </strong>,
+                            </p>
+
+                            <p style="font-size:15px; color:#444444; margin:0 0 18px 0;">
+                                Good news — your campaign <strong>
+                                    <%= data.campaignName %>
+                                </strong> has been approved by
+                                <strong>
+                                    <%= data.managerName %>
+                                </strong>.
+                            </p>
+
+                            <p style="font-size:15px; color:#444444; margin:0 0 20px 0;">
+                                Please refer to the attached spreadsheet for the campaign details.
+                            </p>
+
+                            <!-- Summary Table (Dynamic) -->
+                            <table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;">
+                                <tr>
+                                    <td>
+                                        <%- data.tableHtml %>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Next Step Section -->
+                            <p style="font-size:15px; color:#444444; margin:25px 0 18px 0;">
+                                <strong>Next Step:</strong><br>
+                                The campaign is now created in Eloqua with Campaign ID
+                                <strong>
+                                    <%= data.eloquaCampaignId %>
+                                </strong>.<br>
+                                You may go ahead and schedule the campaign as per your planned start date.
+                            </p>
+
+                            <!-- Centered Button (Outlook Safe) -->
+                            <!-- Button (Outlook + Gmail Compatible) -->
+                            <table align="center" cellpadding="0" cellspacing="0" border="0"
+                                style="margin:25px auto 30px auto;">
+                                <tr>
+                                    <td align="center">
+
+                                        <!--[if mso]>
+                                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" 
+                                        href="<%= data.reviewLinkForUser %>" 
+                                        style="height:46px; v-text-anchor:middle; width:220px;" 
+                                        arcsize="12%" 
+                                        fillcolor="#e90f0f" 
+                                        strokecolor="#e90f0f">
+                                        <center style="color:#ffffff; font-size:16px; font-weight:bold; font-family:Arial, sans-serif;">
+                                            Review Campaign
+                                        </center>
+                                        </v:roundrect>
+                                        <![endif]-->
+
+                                        <!--[if !mso]><!-- -->
+                                        <a href="<%= data.reviewLinkForUser %>" style="background:#e90f0f; 
+                                            color:#ffffff !important; 
+                                            display:inline-block; 
+                                            padding:12px 28px; 
+                                            border-radius:6px; 
+                                            font-size:16px; 
+                                            font-weight:bold; 
+                                            text-decoration:none;">
+                                            Review Campaign
+                                        </a>
+                                        <!--<![endif]-->
+
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                            <p style="font-size:15px; color:#444;">
+                                Thank you,<br>
+                                <strong>KGM Applications Technology Team</strong>
+                            </p>
+
+                            <p style="font-size:14px; color:#444;">
+                                If you have any questions or need assistance, please
+                                <a href="mailto:pdl-ma-star-team@keysight.com"
+                                    style="color:#FF0000; text-decoration:underline;">
+                                    contact us
+                                </a>.
+                            </p>
+
+                            <!-- Footer -->
+                            <p style="font-size:12px; color:#666; margin-top:30px;">
+                                ©2024 KGM Campaign Wizard Tool. All rights reserved.
+                            </p>
+
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

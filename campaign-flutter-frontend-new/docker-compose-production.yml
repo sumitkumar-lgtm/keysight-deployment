@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  flutter-web:
+    build:
+      context: .
+    dockerfile: Dockerfile-production
+    image: campaign-flutter-frontend
+    container_name: campaign-frontend-prod
+    ports:
+      - "8099:80"
+    networks:
+      - campaign-flutter-frontend-prod
+
+networks:
+  campaign-flutter-frontend-prod:
+    name: campaign-flutter-frontend-prod
+    external: true

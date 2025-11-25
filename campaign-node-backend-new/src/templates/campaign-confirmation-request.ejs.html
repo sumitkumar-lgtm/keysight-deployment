@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign Request Submitted for Review</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f1f1; font-family: Arial, Helvetica, sans-serif; color:#444444;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1f1f1">
+    <tr>
+      <td align="center" style="padding:20px 10px;">
+
+        <!-- Main Container -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" 
+          style="border-radius:8px; border-collapse:collapse; max-width:700px; width:100%;">
+         
+          <!-- Logo -->
+          <tr>
+            <td align="center" style="padding:0;">
+                <table width="660" border="0" cellspacing="0" cellpadding="0" style="margin:auto;">
+                    <tr>
+                        <td align="center" style="padding:20px 0 15px 0; border-bottom:3px solid #FF0000;">
+                            <img src="cid:logo" alt="Keysight Logo" width="120" style="display: block; border: 0; outline: none; text-decoration: none; max-width: 100%; height: auto;">
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+          <!-- Title -->
+          <tr>
+            <td align="center" style="padding:25px 30px 15px 30px;">
+              <span style="font-size:24px; font-weight:bold; color:#000000; line-height:1.2;">Campaign Request Submitted for Review</span>
+            </td>
+          </tr>
+
+          <!-- Greeting -->
+          <tr>
+            <td style="padding:15px 30px 10px 30px; font-size:16px; line-height:1.6; color:#444444;">
+              Hello <strong style="color:#000000;"><%= submitterName %></strong>,
+            </td>
+          </tr>
+
+          <!-- Confirmation Message -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:16px; line-height:1.6; color:#444444;">
+              Your campaign(s) have been successfully submitted for review to the respective manager and admin.<br>
+              Please find the attached spreadsheet containing the details of the submitted campaign(s).
+            </td>
+          </tr>
+
+          <!-- Dynamic Table -->
+          <tr>
+            <td style="padding:0 30px 20px 30px;">
+              <%- tableHtml %>
+            </td>
+          </tr>
+
+          <!-- Closing & Contact -->
+          <tr>
+            <td style="padding:0 30px 10px 30px; font-size:16px; line-height:1.6; color:#444444;">
+              Thanks,<br>
+              <strong style="color:#000000;">KGM Applications Technology Team</strong>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 30px 20px 30px; font-size:14px; line-height:1.6; color:#444444;">
+              If you have any questions or need further assistance, please don’t hesitate to
+              <a href="mailto:pdl-ma-star-team@keysight.com" style="color:#FF0000; text-decoration:underline;">contact us</a>.
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:20px 30px; background-color:#fafafa; font-size:12px; color:#666666;">
+              ©2024 KGM Campaign Wizard Tool. All rights reserved.
+            </td>
+          </tr>
+
+        </table>
+        <!-- End Main Container -->
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+# Use Node.js 20 Alpine
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files and install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy TypeScript source and tsconfig
+COPY . .
+
+# Build TypeScript to dist/
+RUN npm run build
+
+
+# 👇 Add this line
+RUN mkdir -p dist/src/assets && cp -r src/assets/* dist/src/assets/
+
+RUN mkdir -p /app/reports && chmod -R 777 /app/reports
+
+# Expose backend port
+EXPOSE 4000
+
+# Default command (can be overridden in docker-compose)
+CMD ["npm", "run", "start:staging"]
+
+
+
+# FROM node:20-alpine
+# WORKDIR /app
+# COPY package*.json ./
+# RUN npm install
+# COPY . .
+# EXPOSE 4000
+# CMD ["npm", "run", "start:staging"]
